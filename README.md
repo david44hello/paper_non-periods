@@ -1,7 +1,9 @@
 # Non-periods
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1.04` (December 13, 2026) — 35 pages, standalone manuscript with Lean 4 formalization.
+**Version:** `v1.04` (December 13, 2026) — 35 pages, standalone manuscript with Lean 4 formalization.  
+**Zenodo Preprint (v1.04):** [https://doi.org/10.5281/zenodo.25161266](https://doi.org/10.5281/zenodo.25161266) (All versions: [https://doi.org/10.5281/zenodo.25161265](https://doi.org/10.5281/zenodo.25161265))  
+**Hexagon Preprint:** `hexagon:2612.01765` (submitted December 13, 2026)
 
 ## Overview
 
