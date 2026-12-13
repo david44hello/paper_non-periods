@@ -1,0 +1,42 @@
+# What to Read (`NonPeriods`, Phase 2)
+
+## 1. Trust Boundary & File Map
+
+- `NonPeriods/Defs/Basic.lean` — Shared concrete Mathlib definitions (`tPi`, `Mat2`, `GL2`, `ModularGroupH`, `SL2Prod`, `sProj`, `modularGroupDim`, `PWWeight`, `DWeight`, `IrrepWeights`, `AdjointSL2Weights`, `EndWeights`, `modularRing`, `modularExtRing`, `modularField`, `algClosureInC`, `piPowRegion`, `GroupFiberProduct`, `pointwiseStabilizer`, `leftOrthogonal`) and base interfaces.
+- `NonPeriods/Deep/D01`–`D11` & `PeterWeyl{Support,Polynomial,Cost,Evaluation}.lean` — The `15` pure-Mathlib deepening modules (all `0` warnings, `0` `sorry`s, standard axioms only).
+- `NonPeriods/Defs/Phase2.lean` — Tightened Phase-2 interfaces (`ModularPeterWeylDataP2`, `OrbitDescentDataP2`, `AdjointSeparationDataP2`, `TowerNewformSupplyP2`, `RamanujanDeltaDataP2`) deriving the eliminated Phase-1 fields directly from `NonPeriods/Deep/`.
+- `Challenge.lean` — The `16` locked Comparator target declarations (`c01`–`c16`, `16` open statement-side `sorry` bodies; shares the local `NonPeriods.Defs.*` and `NonPeriods.Deep.*` imports, all pinned in `FROZEN_STATEMENTS_SHA256SUMS`).
+- `NonPeriods/Paper/Statements.lean` & `Solution.lean` — All `16` linked proofs matching `Challenge.lean` definitionally with `0` `sorry`s, `0` warnings, and `0` custom axioms.
+- `NonPeriods/Proofs/C01`–`C16` & `Phase2Upgrades.lean` — Modular proof files (`0` warnings, `0` `sorry`s).
+- `PrintAxioms.lean`, `comparator.json`, `FROZEN_STATEMENTS_SHA256SUMS`, `scripts/check.sh`, `scripts/kernel_replay.sh` — Verification and replay harness.
+
+## 2. Exact Scope Separation: Unconditional Pure-Mathlib Theorems vs Uninstantiated Geometric/External Interfaces
+
+Zero custom `axiom` declarations exist anywhere in the repository. Every declaration in `Solution` builds with `0` warnings and `0` `sorry`s and depends strictly on Lean's three standard axioms.
+
+### Unconditional Pure-Mathlib Components (Zero Uninstantiated Geometric Inputs)
+- **`c01` (full):** Prop. 2.1 Step 1 `MvPolynomial` coordinate elimination `AlgEquiv` (`D09`), Step 2 commuting idempotents, Step 3 exact idempotent functor `LinearEquiv` (`D09`), Steps 4–5 insertion pairing & `PiTensorProduct` Künneth projector (`D07`), and Prop. 2.2 shifted Hodge–Tate index arithmetic.
+- **`c02` (full):** Connected-kernel group criterion, degree-1 section, geometric-integrality descent `IsDomain (L ⊗_K AlgebraicClosure K)` (`D05`), concrete `CoordH` UFD cell + `IsDomain (CoordH K d)` + finite `Aut(ℂ/k)`-orbit scalar descent + `CoordH.pullback_descent` + `CoordH.regular_of_pullback` (`D05`), and general faithfully flat divisibility descent.
+- **`c03` (part 2):** Finite-support algebraic compactness extending finite-subcollection three-tier intersections to arbitrary index sets `I`.
+- **`c04` (parts 1–3):** Algebraic exclusions for transcendental `x`, standalone Lindemann–Weierstrass `Transcendental ℚ (Real.pi : ℂ)` and `Transcendental k (Real.pi : ℂ)` for every algebraic-over-`ℚ` subfield `k` (`D04`), and compact semialgebraic volume `volume (piPowRegion n) = ENNReal.ofReal (Real.pi ^ n)`.
+- **`c05` (parts 1–3):** Extreme weights of `IrrepWeights d w`; Lemma 4.1 matrix-coefficient right-translation intertwiner, orbit-pullback conjugation, & subquotient weight preservation (`D11`); Lemma 3.1 Tonelli fiber-length projection (`D10`), Lemma 4.2 Čech simplex cone homotopy (`D09`), Fubini product, unit-interval padding, subgraph volume, disjoint rational translation (`D10`), and `ℝ^D` Viu-Sos dyadic cube subtraction (`D02`).
+- **`c06` (parts 1–3 & `≤ 3r` bound):** Adjoint weight arithmetic, low-dim intervals, `LieAlgebra.IsSimple K (sl2 K)`, product ideal factor dichotomy (`D03`), and `D03.prop_4_5_lie_weight_obstruction_of_end_embedding`.
+- **`c07` (part 1):** `SL₂(ℂ)` finite-order fixed-line rigidity (`M = 1`).
+- **`c08` (parts 1–4):** Analytic Mellin normalization on Mathlib's actual `ModularForm.L` (`D01`), algebraic Mellin identity, real-coefficient nebentypus dichotomy, and skew-symmetric cup-product pairing identity.
+- **`c09` (parts 1–6 & `≤ 1 + 3R` bound):** Component twisting commutation `T_p ∘ T_χ = χ(p) • (T_χ ∘ T_p)` (`D11`), Step A moved-character index-2 & trace self-twist (`D07`) + Ramanujan arithmetic, Step B Ribet–Goursat Lie dichotomy for `Fin r → sl2 K` (`D11`) + Schur 1-dim `Hom` tensor equivalence (`D07`) + HT weight matching, and `trdeg ≤ 1 + 3R` from `det A_i = t^{d_i}`.
+- **`c10` (part 1):** Full infinite `tprod` positivity of Mathlib's actual `ModularForm.discriminant` on `i ℝ_{>0}` and unconditional `ModularForm.L deltaWeightPos CuspForm.discriminant m > 0` and `≠ 0` for every `m ≥ 1` (`D01`).
+- **`c11` (parts 1–3):** Row-swap symmetry, `MvPolynomial` monomial independence, and concrete `CoordH` `tensorSpace = symSpace ⊔ detLine` splitting with exact `μ`-weights `{0, d_i, 2 d_i}`, cyclic generation by right translates, and zero `detLine` component (`D06`).
+- **`c12` (full):** Lemma 6.1 Hodge `(0,0)` conjugation + `ℚ`-descent (`D07`), stabilizer normality, Theorem 6.2 Lie-ideal rigidity on `K × (Fin r → sl2 K)` (`D03`), non-scalar `GL₂` commutator, and `ModularGroupH K d` normal-subgroup rigidity.
+- **`c13` (parts 1–3):** Dedekind independence, CM Hodge-cocharacter torus rank `= 1 + L` (`D10`), involution eigenprojectors, `0 ≤ 3 + 4 cos θ + cos (2θ)`, and `3-4-1` endpoint nonvanishing `L₁ 1 ≠ 0` (`D02`).
+- **`c14` (part 1):** `GroupFiberProduct` subgroup rigidity (`G = T ×_Q H`).
+- **`c15` (parts 1–4):** Boundary torus weight parity, boundary weight induction (`D09`), Leray `2^q` injectivity, finite-dimensional `IsCompl K (leftOrthogonal B K)`, and Leray `2^q` `DirectSum.IsInternal` (`D07`).
+- **`c16` (parts 1–6):** Concrete inhabited witnesses for `ModularGroupH`, `SL2Prod`, `DWeight`, `piPowRegion`, `GroupFiberProduct`, and the `r = 0` instance of `AdjointSeparationDataP2`.
+
+### Remaining Uninstantiated Geometric, Analytic, & Cited-Source Interfaces
+The scoped deductions in `c03(1)`, `c04(4)`, `c05(4)`, `c06(4)`, `c07(2)`, `c08(5)`, `c09(7)`, `c10(2–3)`, `c11(4)`, `c13(4)`, `c14(2)`, `c15(5)`, and `c16(7)` are proved **under the stated abstract/geometric interfaces** (`PeriodEnv`, `ModularPeterWeylDataP2`, `OrbitDescentDataP2`, `AdjointSeparationDataP2`, `TowerNewformSupplyP2`, `ModularNormalizationData`, `RealCoeffPeterssonData`, `ModularGPCData`, `RamanujanDeltaDataP2`, and the explicit generator/dimension hypotheses in `c13`–`c15`). Specifically:
+- `ModularPeterWeylDataP2` retains generic evaluation injectivity, internal Peter–Weyl direct-sum decomposition on `CoordH`, `weight_lower_bound`, and `polyCost_volume_bound` as explicit inputs (eliminating all 8 occurrence, polynomial-inclusion, and cost-attainment assumptions).
+- `OrbitDescentDataP2` replaces raw `frac_descent` / `regular_descent` with existential geometrically integral (`orbit_frac_lift`) and faithfully flat (`orbit_reg_lift`) lift interfaces (note: as abstract existentials over arbitrary `L` / `S`, these remain uninstantiated geometric inputs; connecting them to the actual joint algebraic group orbit and `[OAI-M, Thm. 7.3]` is not constructed in Lean).
+- `AdjointSeparationDataP2` retains `orbit_trdeg_ge` (a paper deduction using `[OAI-M, Thm. 7.3]` for the fixed-auxiliary-field orbit lower bound, not `[OAI-M, Thm. 7.3]` itself), while deriving `sl2Factor i ≤ LieIdeal.map πH π₀.ker` from the concrete Lie-embedding data via `D03`.
+- `RamanujanDeltaDataP2` ties `norm.Lval m` directly to Mathlib's `ModularForm.L deltaWeightPos CuspForm.discriminant (m : ℂ)` (discharging `Lval_ne_zero` via `D01`) while retaining the parity normalizations (`L1_rel`, `L2_rel`), `ModularGPCData`, and Rogers's `[Rog13, §§3–4]` non-critical effectiveness (`m ≥ 12`) as explicit inputs.
+- Actual motivic/cohomological realizations of smooth quasi-projective suspensions, semialgebraic resolution/triangulation (`[BB03]`, `[VS15]`), Deligne–Scholl Kuga–Sato motives (`[Sch90]`, `[Del68]`, `[Del71b]`, `[Del74]`), Serre's local algebraicity (`[Ser68]`), Steinberg/newform tower construction (`[Ros24]`, `[BH06]`), and Petersson/`Sym²`/Rankin–Selberg/Damerell critical-value identities (`[Shi76]`, `[Hab83]`, `[LZ19]`, `[Che22]`, `[Ber08]`) are NOT instantiated inside Lean.
+- Concrete non-vacuity in `c16` constructs witnesses for the algebraic/region/Lie objects (including `r = 0` `AdjointSeparationDataP2`), not for the full period/motivic bundles.

@@ -1,0 +1,21 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import Solution
+
+#print axioms NonPeriods.c01_snc_suspension_and_ht_interval
+#print axioms NonPeriods.c02_connected_fiber_descent
+#print axioms NonPeriods.c03_three_tier_period_classification
+#print axioms NonPeriods.c04_non_periodicity_pi_roots_and_volume
+#print axioms NonPeriods.c05_peter_weyl_exact_wan_degree
+#print axioms NonPeriods.c06_adjoint_weight_separation_and_low_dim
+#print axioms NonPeriods.c07_period_field_tower_infinite_trdeg
+#print axioms NonPeriods.c08_kuga_sato_normalizations_and_petersson
+#print axioms NonPeriods.c09_full_monodromy_and_modular_gpc
+#print axioms NonPeriods.c10_ramanujan_delta_and_raw_critical_l_values
+#print axioms NonPeriods.c11_petersson_sym2_and_rankin_selberg
+#print axioms NonPeriods.c12_hodge_tensor_normality_and_full_mt
+#print axioms NonPeriods.c13_cm_modular_tori_arbitrary_weights
+#print axioms NonPeriods.c14_joint_cm_noncm_fiber_product
+#print axioms NonPeriods.c15_complete_kuga_sato_cohomology
+#print axioms NonPeriods.c16_nonvacuity_concrete_witnesses

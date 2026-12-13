@@ -1,0 +1,19 @@
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+name = "non_periods_deep"
+version = "0.1.0"
+defaultTargets = ["NonPeriodsDeep"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "v4.35.0+patch1"
+
+[[lean_lib]]
+name = "NonPeriodsDeep"
+globs = ["NonPeriodsDeep", "NonPeriodsDeep.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
