@@ -1,40 +1,18 @@
 version: v0.4
 project:
   name: >-
-    Ramanujan Discriminant L-Function Positivity, Dyadic Cube Subtraction, Ribet-Goursat
-    Lie Dichotomy, and Adjoint Weight Obstruction
+    Conditional Period Intersections, Wan Dimensions and Modular Period Fields
   description: >-
-    A Lean 4.35.0 pure-Mathlib formalization of four unconditional analytic, measure-theoretic,
-    and Lie-algebraic core theorems used in "Non-periods" (Dave Goel, v1.04, 35 pp.). The
-    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, four intentional
-    statement placeholders, zero local imports) compares four unconditional theorems against
-    lean/RegistrySolution.lean strictly on Lean's three standard axioms (propext,
-    Classical.choice, Quot.sound): (1) strict real positivity and nonvanishing of Mathlib's
-    ModularForm.L for Ramanujan's discriminant CuspForm.discriminant at every real s > 0 (in
-    particular every positive integer m >= 1); (2) R^D Viu-Sos dyadic cube volume subtraction
-    for bounded measurable sets with null frontiers and volume B < volume A, returning a
-    bounded measurable subset of A of exact volume volume A - volume B (without asserting
-    semialgebraicity); (3) the characteristic-zero Lie-algebra Ribet-Goursat graph dichotomy
-    for Lie subalgebras of (Fin r -> sl_2(K)) surjecting onto each factor (without group or
-    Galois descent); and (4) the Proposition 4.5 adjoint endomorphism-embedding weight
-    obstruction: given surjective Lie homomorphisms pi_H : g -> (Fin r -> sl_2(K)) and
-    pi_0 : g -> g_0 intertwined with delta_g, delta_0, and diagonal adjoint operators
-    ad(diag(0, d_i)) with 1 <= d_min <= d_i for all i, together with an injective equivariant
-    linear embedding emb : g_0 -> prod_alpha End_K(U_alpha) where each finite-eigenbasis
-    module U_alpha has weight-interval width hi_alpha - lo_alpha <= d_min - 1, each
-    coordinate sl_2(K) ideal lies in LieIdeal.map pi_H pi_0.ker and ker pi_0 projects
-    surjectively onto each sl_2(K) factor. These four compared results are distinct from the
-    paper's period classification, exact Wan-degree, and Mumford-Tate / Grothendieck Period
-    Conjecture conclusions, which rely on geometric, p-adic Hodge-Tate/Sen, motivic
-    realization, and cited external theorems. The accompanying pure-Mathlib library under
-    lean/NonPeriods/ (15 deepening modules plus 16 scoped proof files in NonPeriods/Proofs/
-    and NonPeriods/Paper/Statements.lean, zero open proofs and zero custom axioms) proves
-    additional algebraic, analytic, and measure-theoretic ingredients unconditionally
-    (including standalone transcendence of pi over algebraic subfields of C in
-    Deep/D04_TranscendentalPi.lean and exact compact volume vol(R_n) = pi^n in
-    Proofs/C04_NonPeriodicityPiAndRoots.lean) alongside conditional deductions under explicit
-    Prop interfaces. The separate TauCeti companion published on tag v1.04 is excluded from
-    this Mathlib-only registry entry.
+    Four conditional theorems from Non-periods. The effective set is defined by
+    Lebesgue volumes of rational semialgebraic sets. From explicit lift and
+    weight hypotheses Lean derives three finite-family intersections, inverse
+    and fractional power exclusions for pi, and minimum dimension n+1 for pi^n.
+    With a polynomial realization bound and weight data it proves the exact
+    coefficient and entry formulas for Wan dimension. From matrix comparison,
+    Lie projections and separation, Tate and unipotent orbit hypotheses and
+    propagation of relations it proves chart independence, field equality
+    and transcendence degree 1+3r. The geometric constructions and application
+    to actual motives are arguments of the paper.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -100,26 +78,28 @@ sources:
   type: paper
   location: https://doi.org/10.1007/BF01231194
   relationship: background
+- title: Monodromy and algebraic relations among periods
+  authors:
+  - OpenAI
+  type: paper
+  relationship: other
+  location: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf
+  note: >-
+    Theorem 7.3 gives period orbit propagation for compatibly presented systems at
+    a number field point. The hypothesis propagate is the chart specialization
+    used for modular_period_field. The passage to the stated orbit, the rational
+    and regular lifts and the weight representations require additional arguments
+    in Sections 3 to 5 of Non-periods.
 status:
   completeness: partial
   scope: >-
-    Compares four unconditional pure-Mathlib theorems in lean/RegistryChallenge.lean (four
-    intentional statement placeholders, zero local imports) and lean/RegistrySolution.lean:
-    NonPeriodsRegistry.delta_L_real_pos, NonPeriodsRegistry.viu_sos_cube_subtraction,
-    NonPeriodsRegistry.ribet_goursat_sl2_dichotomy, and
-    NonPeriodsRegistry.prop_4_5_lie_weight_obstruction_of_end_embedding. All proofs in
-    lean/RegistrySolution.lean and lean/NonPeriods/ compile with zero warnings, zero open
-    proofs, and strictly Lean's three standard axioms (propext, Classical.choice, Quot.sound).
-    The accompanying library lean/NonPeriods/ also contains 11 additional deepening modules
-    (including transcendence of pi over algebraic subfields of C in Deep/D04_TranscendentalPi)
-    and 16 scoped proof files in NonPeriods/Proofs/ (including exact compact volume
-    vol(R_n) = pi^n in Proofs/C04_NonPeriodicityPiAndRoots) feeding
-    NonPeriods/Paper/Statements.lean under explicit Prop interfaces (zero custom axioms).
-    Does NOT formalize period-ring classification, exact Wan-degree lower bounds,
-    semialgebraicity of subtracted sets, group-level or Galois descent, motivic or p-adic
-    Hodge-Tate/Sen realizations, or cited external period-orbit and modular theorems. The
-    separate TauCeti companion published on tag v1.04 is excluded from this Mathlib-only
-    snapshot.
+    The four compared statements are the finite-family classification, the pi
+    corollary, the exact Wan coefficient and entry formulas, and the numerical
+    modular field calculation. They use explicit hypotheses. The solution
+    and supporting proof library have no open proofs or custom axioms. Only
+    RegistryChallenge.lean contains four intentional comparison placeholders.
+    The sixteen statements in NonPeriods/Paper/Statements.lean are companion
+    results with their own hypotheses and are outside the comparison.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -130,87 +110,84 @@ automation:
   methods:
   - method: agent
     tool_setup: >-
-      Under the author's direction, Google Gemini and OpenAI Codex sessions authored the
-      Lean 4.35.0 pure-Mathlib proof library (lean/NonPeriods/) and packaged the standalone
-      Palomar challenge, solution, metadata, and pure Apache-2.0 release branch; separate
-      independent OpenAI Codex and Google Gemini sessions (zero Lean code authored for this
-      submission) audited all compared statements against the frozen v1.04 manuscript and
-      independently verified the cold build, kernel axiom reports, kernel replay, comparator
-      runs, and negative-control rejection.
+      Google Gemini and OpenAI Codex sessions developed the supporting Lean
+      library under the author's direction. OpenAI Codex developed the four
+      statements, proofs and documentation using Lean 4.35.0 and Mathlib.
+      Separate Google Gemini and OpenAI Codex sessions evaluated the statements
+      against the paper. The same model families were used in separate sessions
+      for production and independent checks.
 fidelity:
   divergences: >-
-    (1) Partial paper scope: only four unconditional analytic, measure-theoretic, and
-    Lie-algebraic core theorems are compared by lake comparator; the paper's period
-    classification, exact Wan degrees, non-periodicity of 1/pi and sqrt(pi), Mumford-Tate
-    Conjecture, and numerical Grothendieck Period Conjecture deductions rely on geometric,
-    p-adic Hodge-Tate/Sen, motivic realization, and cited external theorems not formalized
-    here.
-    (2) Target-specific scope: delta_L_real_pos proves strict real positivity and
-    nonvanishing of Mathlib's ModularForm.L for CuspForm.discriminant for all real s > 0
-    (stronger than the positive integers used in Corollary 5.5(2) of Section 5.4);
-    viu_sos_cube_subtraction operates on bounded measurable sets in R^D with null frontiers
-    and returns a bounded measurable remainder without asserting semialgebraicity;
-    ribet_goursat_sl2_dichotomy is the characteristic-zero Lie-algebra graph dichotomy
-    without group or Galois descent; prop_4_5_lie_weight_obstruction_of_end_embedding takes
-    two equivariant surjective Lie homomorphisms pi_H and pi_0 (with 1 <= d_min <= d_i for
-    all i) and an injective equivariant linear embedding emb into prod_alpha End_K(U_alpha)
-    where each finite-eigenbasis module U_alpha has weight-interval width at most d_min - 1,
-    and proves coordinate ideal containment in LieIdeal.map pi_H pi_0.ker and surjectivity of
-    ker pi_0 onto each sl_2(K) factor without assuming an adjoint eigenspace span on g_0.
-    (3) Companion library and excluded files: lean/NonPeriods/ retains additional
-    unconditional deepening modules and 16 scoped interface-driven deductions in
-    NonPeriods/Paper/Statements.lean (none compared by lean/comparator.json on this branch).
-    The separate TauCeti companion (lean_tauceti/) and manuscript files from tag v1.04 are
-    omitted from this pure-Apache-2.0 Mathlib-only branch.
+    The volume definition uses measurable sets given by Boolean combinations
+    of rational polynomial inequalities. Equivalence to the integral definition
+    and the passage from geometric systems to the given algebraic data are
+    external. The lifts include base change and descent of coefficients.
+    Construction of the weight subquotients, Peter-Weyl decomposition in
+    general, and the polynomial realization theorem are external inputs where
+    used. The modular proof uses elementary shears and a polynomial chart.
+    Construction of the comparison matrices, identification and separation of
+    the actual Galois factors, and applicability of the orbit theorem are outside
+    the comparison. Infinite-family classification, tower growth, full
+    Mumford-Tate results and the separate TauCeti companion are outside its scope.
 review:
   status: agent-reviewed
   reviewers:
-  - OpenAI Codex
   - Google Gemini
+  - OpenAI Codex
   notes: >-
-    Independent statement audit against frozen v1.04 TeX/PDF and cold Lean 4.35.0
-    verification on this pure-Apache-2.0 palomar/v2.01 snapshot (cold scripts/check.sh with
-    zero warnings and zero open proofs across RegistrySolution and NonPeriods, 20 named
-    standard-only axiom reports including all 4 compared declarations, whole-library kernel
-    replay, sandboxed lake comparator standard and paranoid modes with nanoda and con-ron,
-    and mutated negative-control rejection).
+    Independent sessions compared the hypotheses, definitions and conclusions
+    with the paper. The local cold build reported 20 named axiom dependencies.
+    Comparator rejected changes to both a conclusion and the weight condition.
 alignment:
   namespace: NonPeriodsRegistry
   statements:
   - source: >-
-      Section 5.4 / Corollary 5.5(2) (positivity input): For every real s > 0 (in particular
-      every positive integer m >= 1), Mathlib's L-value ModularForm.L of Ramanujan's modular
-      discriminant CuspForm.discriminant at s is strictly positive real and nonzero.
-    lean: NonPeriodsRegistry.delta_L_real_pos
+      Theorems 1.1 and 4.3, finite case. For a complex subfield k, t = 2 pi i,
+      r >= 0 blocks A of size two and natural weights d, assume that the volume
+      set P is a k-algebra containing the entries, rational lifts over K = k(t,A)
+      to geometrically integral fields preserve polynomial relations, regular lifts
+      to faithfully flat k[t,t^-1,A]-algebras preserve divisibility equations, and
+      every Laurent value fitting dimension m has an expansion with a weight
+      subquotient Window. Intersecting k(P), P[t^-1] and P with the algebraic
+      closure of K in C gives K, k[t,t^-1,A] and k[t,A], respectively.
+    lean: NonPeriodsRegistry.three_tier_classification
     module: RegistryChallenge
     status: proved
   - source: >-
-      Lemma 4.2 / Appendix B (Viu-Sos dyadic cube subtraction step): For any bounded
-      measurable sets A, B in R^D with null frontiers and volume B < volume A, there exist a
-      dyadic scale k, finite cube cover S of B, and rational translations mapping B cap Q_k(c)
-      disjointly into A so that the complement C = A \ U is bounded, measurable, contained in
-      A, and has exact Lebesgue measure volume A - volume B (without asserting
-      semialgebraicity).
-    lean: NonPeriodsRegistry.viu_sos_cube_subtraction
+      Corollary 4.4. For a complex subfield k algebraic over Q, assume the
+      rational and regular lifts over k(pi) and k[pi,pi^-1] and a weight
+      subquotient for every finite Laurent sum in pi with nonzero k-coefficients
+      fitting dimension m. Then pi^(-n) is outside P for n >= 1. For any integer u
+      and integer v >= 2 with v not dividing u, every complex z with z^v = pi^u is
+      outside k(P), in particular sqrt(pi) is outside k(P). If P is a k-algebra,
+      1/(1+pi) is outside P[pi^-1]. For n >= 0, pi^n has least dimension n+1
+      with an explicit compact rational semialgebraic region of that volume.
+    lean: NonPeriodsRegistry.pi_nonperiods_and_dimensions
     module: RegistryChallenge
     status: proved
   - source: >-
-      Theorem 5.3 Step B (characteristic-zero Lie-algebra Ribet-Goursat step): Any Lie
-      subalgebra g <= (Fin r -> sl_2(K)) over a field K of characteristic 0 surjecting onto
-      each factor either equals top or satisfies x_j = theta(x_i) for distinct i != j and a
-      Lie algebra isomorphism theta : sl_2(K) ~= sl_2(K) (without group or Galois descent).
-    lean: NonPeriodsRegistry.ribet_goursat_sl2_dichotomy
+      Theorems 1.2 and 4.3. For a complex subfield k, r >= 0 blocks A and
+      natural weights d, assume a Window for every expansion of a nonzero
+      value fitting dimension m and a realization in dimension at most n+1
+      for every polynomial of cost at most n. A nonzero sum with a given
+      finite expansion in nonzero evaluated coefficient components (b,a) is
+      effective exactly when all b >= 0. Then the maximum of b + sum a_i d_i
+      is the least polynomial cost and one less than the least volume
+      dimension. Each nonzero entry of A_i has least dimension d_i+1.
+    lean: NonPeriodsRegistry.exact_wan_degree
     module: RegistryChallenge
     status: proved
   - source: >-
-      Proposition 4.5 (adjoint endomorphism-embedding weight obstruction): Given surjective
-      Lie homomorphisms pi_H : g -> (Fin r -> sl_2(K)) and pi_0 : g -> g_0 over a
-      characteristic-zero field K intertwined with delta_g, delta_0, and diagonal adjoint
-      operators ad(diag(0, d_i)) (1 <= d_min <= d_i for all i), together with an injective
-      equivariant linear map emb : g_0 -> prod_alpha End_K(U_alpha) where each
-      finite-eigenbasis module U_alpha has weight-interval width hi_alpha - lo_alpha <= d_min - 1,
-      each coordinate sl_2(K) ideal lies in LieIdeal.map pi_H pi_0.ker and ker pi_0 maps
-      surjectively onto each sl_2(K) factor.
-    lean: NonPeriodsRegistry.prop_4_5_lie_weight_obstruction_of_end_embedding
+      Theorem 5.4, numerical calculation. Over a complex subfield k, take r >= 0
+      representatives with det A_i = t^d_i for natural d_i and a full matrix P
+      given by invertible k-basis changes of t and m blocks covering all
+      representatives with possible repetitions. Assume a complex Lie subalgebra
+      projecting onto each sl2 without pairwise isomorphism graphs, an orbit
+      with a determinant-compatible tuple over every nonzero Tate value, stability
+      under square-zero exponentials from this algebra, and propagation of
+      polynomial relations in the chart. The Lie algebra is the full product,
+      t and the 00, 01 and 10 entries of all representatives are algebraically
+      independent, and k(P) = k(t,A) with both transcendence degrees 1+3r.
+    lean: NonPeriodsRegistry.modular_period_field
     module: RegistryChallenge
     status: proved

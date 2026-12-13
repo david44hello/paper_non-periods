@@ -4,10 +4,14 @@ module
 public import RegistrySolution
 public import NonPeriods
 
-#print axioms NonPeriodsRegistry.delta_L_real_pos
-#print axioms NonPeriodsRegistry.viu_sos_cube_subtraction
-#print axioms NonPeriodsRegistry.ribet_goursat_sl2_dichotomy
-#print axioms NonPeriodsRegistry.prop_4_5_lie_weight_obstruction_of_end_embedding
+#check @NonPeriodsRegistry.three_tier_classification
+#print axioms NonPeriodsRegistry.three_tier_classification
+#check @NonPeriodsRegistry.pi_nonperiods_and_dimensions
+#print axioms NonPeriodsRegistry.pi_nonperiods_and_dimensions
+#check @NonPeriodsRegistry.exact_wan_degree
+#print axioms NonPeriodsRegistry.exact_wan_degree
+#check @NonPeriodsRegistry.modular_period_field
+#print axioms NonPeriodsRegistry.modular_period_field
 
 #print axioms NonPeriods.c01_snc_suspension_and_ht_interval
 #print axioms NonPeriods.c02_connected_fiber_descent

@@ -2,10 +2,10 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "NonPeriodsRegistry.delta_L_real_pos",
-    "NonPeriodsRegistry.viu_sos_cube_subtraction",
-    "NonPeriodsRegistry.ribet_goursat_sl2_dichotomy",
-    "NonPeriodsRegistry.prop_4_5_lie_weight_obstruction_of_end_embedding"
+    "NonPeriodsRegistry.three_tier_classification",
+    "NonPeriodsRegistry.pi_nonperiods_and_dimensions",
+    "NonPeriodsRegistry.exact_wan_degree",
+    "NonPeriodsRegistry.modular_period_field"
   ],
   "definition_names": [],
   "permitted_axioms": [
