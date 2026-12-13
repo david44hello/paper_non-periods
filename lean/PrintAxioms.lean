@@ -1,7 +1,13 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import Solution
+public import RegistrySolution
+public import NonPeriods
+
+#print axioms NonPeriodsRegistry.delta_L_real_pos
+#print axioms NonPeriodsRegistry.viu_sos_cube_subtraction
+#print axioms NonPeriodsRegistry.ribet_goursat_sl2_dichotomy
+#print axioms NonPeriodsRegistry.prop_4_5_lie_weight_obstruction_of_end_embedding
 
 #print axioms NonPeriods.c01_snc_suspension_and_ht_interval
 #print axioms NonPeriods.c02_connected_fiber_descent

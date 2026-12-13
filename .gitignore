@@ -1,4 +1,4 @@
-lean/.lake/
-*.olean
-*.ilean
-*.c
+**/.lake/
+**/versions/
+__pycache__/
+out/
