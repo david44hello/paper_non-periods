@@ -1,13 +1,13 @@
 # Non-periods
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1.04` (December 13, 2026) — 35 pages, standalone manuscript with Lean 4 formalization.  
-**Zenodo Preprint (v1.04):** [https://doi.org/10.5281/zenodo.25161266](https://doi.org/10.5281/zenodo.25161266) (All versions: [https://doi.org/10.5281/zenodo.25161265](https://doi.org/10.5281/zenodo.25161265))  
-**Hexagon Preprint:** `hexagon:2612.01765` (submitted December 13, 2026)
+**Version:** `v1.09` (December 15, 2026) — 35 pages, standalone manuscript with Lean 4 formalization.  
+**Zenodo Preprint (All versions):** [https://doi.org/10.5281/zenodo.25161265](https://doi.org/10.5281/zenodo.25161265) (`v1.04` deposit: [https://doi.org/10.5281/zenodo.25161266](https://doi.org/10.5281/zenodo.25161266))  
+**Hexagon Preprint:** [https://hexagonmath.org/2612.01765](https://hexagonmath.org/2612.01765) (`hexagon:2612.01765`)
 
 ## Overview
 
-This repository contains the manuscript *Non-periods* (`Non_periods_v1.04.pdf` and standalone LaTeX source `Non_periods_v1.04.tex`) together with its Apache-2.0 Lean 4 (`v4.35.0`) formalization.
+This repository contains the manuscript *Non-periods* (`Non_periods_v1.09.pdf` and standalone LaTeX source `Non_periods_v1.09.tex`; prior `v1.04` preserved at tag `v1.04`) together with its Apache-2.0 Lean 4 (`v4.35.0`) formalization. Revision `v1.09` adds a contemporaneous-literature note (Page 5, Footnote 2) and bibliography entries `[Sta26]` and `[ZY26]` with no changes to any theorem, proof, or Lean 4 file.
 
 ### Main Results
 
