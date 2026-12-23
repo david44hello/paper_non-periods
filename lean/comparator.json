@@ -1,23 +1,11 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
   "theorem_names": [
-    "NonPeriods.c01_snc_suspension_and_ht_interval",
-    "NonPeriods.c02_connected_fiber_descent",
-    "NonPeriods.c03_three_tier_period_classification",
-    "NonPeriods.c04_non_periodicity_pi_roots_and_volume",
-    "NonPeriods.c05_peter_weyl_exact_wan_degree",
-    "NonPeriods.c06_adjoint_weight_separation_and_low_dim",
-    "NonPeriods.c07_period_field_tower_infinite_trdeg",
-    "NonPeriods.c08_kuga_sato_normalizations_and_petersson",
-    "NonPeriods.c09_full_monodromy_and_modular_gpc",
-    "NonPeriods.c10_ramanujan_delta_and_raw_critical_l_values",
-    "NonPeriods.c11_petersson_sym2_and_rankin_selberg",
-    "NonPeriods.c12_hodge_tensor_normality_and_full_mt",
-    "NonPeriods.c13_cm_modular_tori_arbitrary_weights",
-    "NonPeriods.c14_joint_cm_noncm_fiber_product",
-    "NonPeriods.c15_complete_kuga_sato_cohomology",
-    "NonPeriods.c16_nonvacuity_concrete_witnesses"
+    "NonPeriodsRegistry.three_tier_classification",
+    "NonPeriodsRegistry.pi_nonperiods_and_dimensions",
+    "NonPeriodsRegistry.exact_wan_degree",
+    "NonPeriodsRegistry.modular_period_field"
   ],
   "definition_names": [],
   "permitted_axioms": [

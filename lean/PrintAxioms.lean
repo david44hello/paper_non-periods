@@ -1,7 +1,17 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import Solution
+public import RegistrySolution
+public import NonPeriods
+
+#check @NonPeriodsRegistry.three_tier_classification
+#print axioms NonPeriodsRegistry.three_tier_classification
+#check @NonPeriodsRegistry.pi_nonperiods_and_dimensions
+#print axioms NonPeriodsRegistry.pi_nonperiods_and_dimensions
+#check @NonPeriodsRegistry.exact_wan_degree
+#print axioms NonPeriodsRegistry.exact_wan_degree
+#check @NonPeriodsRegistry.modular_period_field
+#print axioms NonPeriodsRegistry.modular_period_field
 
 #print axioms NonPeriods.c01_snc_suspension_and_ht_interval
 #print axioms NonPeriods.c02_connected_fiber_descent

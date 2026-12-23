@@ -1,42 +1,146 @@
-# What to Read (`NonPeriods`, Phase 2)
+# Reading the four period theorems
 
-## 1. Trust Boundary & File Map
+The [challenge](RegistryChallenge.lean) states the four implications in the
+namespace `NonPeriodsRegistry`. The [solution](RegistrySolution.lean) proves
+them. In [*Non-periods*](https://doi.org/10.5281/zenodo.25161265) the field k is
+the algebraic numbers in ℂ and the matrices come from modular forms. In Lean,
+k is a subfield of ℂ and the matrices are parameters. The paper’s geometric
+work supplies the intended instances of the hypotheses described below.
 
-- `NonPeriods/Defs/Basic.lean` — Shared concrete Mathlib definitions (`tPi`, `Mat2`, `GL2`, `ModularGroupH`, `SL2Prod`, `sProj`, `modularGroupDim`, `PWWeight`, `DWeight`, `IrrepWeights`, `AdjointSL2Weights`, `EndWeights`, `modularRing`, `modularExtRing`, `modularField`, `algClosureInC`, `piPowRegion`, `GroupFiberProduct`, `pointwiseStabilizer`, `leftOrthogonal`) and base interfaces.
-- `NonPeriods/Deep/D01`–`D11` & `PeterWeyl{Support,Polynomial,Cost,Evaluation}.lean` — The `15` pure-Mathlib deepening modules (all `0` warnings, `0` `sorry`s, standard axioms only).
-- `NonPeriods/Defs/Phase2.lean` — Tightened Phase-2 interfaces (`ModularPeterWeylDataP2`, `OrbitDescentDataP2`, `AdjointSeparationDataP2`, `TowerNewformSupplyP2`, `RamanujanDeltaDataP2`) deriving the eliminated Phase-1 fields directly from `NonPeriods/Deep/`.
-- `Challenge.lean` — The `16` locked Comparator target declarations (`c01`–`c16`, `16` open statement-side `sorry` bodies; shares the local `NonPeriods.Defs.*` and `NonPeriods.Deep.*` imports, all pinned in `FROZEN_STATEMENTS_SHA256SUMS`).
-- `NonPeriods/Paper/Statements.lean` & `Solution.lean` — All `16` linked proofs matching `Challenge.lean` definitionally with `0` `sorry`s, `0` warnings, and `0` custom axioms.
-- `NonPeriods/Proofs/C01`–`C16` & `Phase2Upgrades.lean` — Modular proof files (`0` warnings, `0` `sorry`s).
-- `PrintAxioms.lean`, `comparator.json`, `FROZEN_STATEMENTS_SHA256SUMS`, `scripts/check.sh`, `scripts/kernel_replay.sh` — Verification and replay harness.
+The Lean comments use “Theorem 1” and “Theorem 2” for the first and second
+main theorems. Their printed labels are Theorem 1.1 and Theorem 1.2.
 
-## 2. Exact Scope Separation: Unconditional Pure-Mathlib Theorems vs Uninstantiated Geometric/External Interfaces
+## Volume convention
 
-Zero custom `axiom` declarations exist anywhere in the repository. Every declaration in `Solution` builds with `0` warnings and `0` `sorry`s and depends strictly on Lean's three standard axioms.
+`Semialgebraic` is the least family closed under intersections and complements
+that contains comparisons of two rational polynomials in the coordinate
+functions. A point of `Space n` has n ordinary coordinates and one height
+coordinate. For a nonzero real x, `RealFits x m` requires a measurable set
+of that kind in some positive dimension at most m with Lebesgue measure |x|.
+Zero fits even in dimension zero. `Fits` uses this test separately on the two
+parts of a complex number. A value is in `periods` if some dimension works.
+An `IsLeast` statement proves both attainability and minimality.
 
-### Unconditional Pure-Mathlib Components (Zero Uninstantiated Geometric Inputs)
-- **`c01` (full):** Prop. 2.1 Step 1 `MvPolynomial` coordinate elimination `AlgEquiv` (`D09`), Step 2 commuting idempotents, Step 3 exact idempotent functor `LinearEquiv` (`D09`), Steps 4–5 insertion pairing & `PiTensorProduct` Künneth projector (`D07`), and Prop. 2.2 shifted Hodge–Tate index arithmetic.
-- **`c02` (full):** Connected-kernel group criterion, degree-1 section, geometric-integrality descent `IsDomain (L ⊗_K AlgebraicClosure K)` (`D05`), concrete `CoordH` UFD cell + `IsDomain (CoordH K d)` + finite `Aut(ℂ/k)`-orbit scalar descent + `CoordH.pullback_descent` + `CoordH.regular_of_pullback` (`D05`), and general faithfully flat divisibility descent.
-- **`c03` (part 2):** Finite-support algebraic compactness extending finite-subcollection three-tier intersections to arbitrary index sets `I`.
-- **`c04` (parts 1–3):** Algebraic exclusions for transcendental `x`, standalone Lindemann–Weierstrass `Transcendental ℚ (Real.pi : ℂ)` and `Transcendental k (Real.pi : ℂ)` for every algebraic-over-`ℚ` subfield `k` (`D04`), and compact semialgebraic volume `volume (piPowRegion n) = ENNReal.ofReal (Real.pi ^ n)`.
-- **`c05` (parts 1–3):** Extreme weights of `IrrepWeights d w`; Lemma 4.1 matrix-coefficient right-translation intertwiner, orbit-pullback conjugation, & subquotient weight preservation (`D11`); Lemma 3.1 Tonelli fiber-length projection (`D10`), Lemma 4.2 Čech simplex cone homotopy (`D09`), Fubini product, unit-interval padding, subgraph volume, disjoint rational translation (`D10`), and `ℝ^D` Viu-Sos dyadic cube subtraction (`D02`).
-- **`c06` (parts 1–3 & `≤ 3r` bound):** Adjoint weight arithmetic, low-dim intervals, `LieAlgebra.IsSimple K (sl2 K)`, product ideal factor dichotomy (`D03`), and `D03.prop_4_5_lie_weight_obstruction_of_end_embedding`.
-- **`c07` (part 1):** `SL₂(ℂ)` finite-order fixed-line rigidity (`M = 1`).
-- **`c08` (parts 1–4):** Analytic Mellin normalization on Mathlib's actual `ModularForm.L` (`D01`), algebraic Mellin identity, real-coefficient nebentypus dichotomy, and skew-symmetric cup-product pairing identity.
-- **`c09` (parts 1–6 & `≤ 1 + 3R` bound):** Component twisting commutation `T_p ∘ T_χ = χ(p) • (T_χ ∘ T_p)` (`D11`), Step A moved-character index-2 & trace self-twist (`D07`) + Ramanujan arithmetic, Step B Ribet–Goursat Lie dichotomy for `Fin r → sl2 K` (`D11`) + Schur 1-dim `Hom` tensor equivalence (`D07`) + HT weight matching, and `trdeg ≤ 1 + 3R` from `det A_i = t^{d_i}`.
-- **`c10` (part 1):** Full infinite `tprod` positivity of Mathlib's actual `ModularForm.discriminant` on `i ℝ_{>0}` and unconditional `ModularForm.L deltaWeightPos CuspForm.discriminant m > 0` and `≠ 0` for every `m ≥ 1` (`D01`).
-- **`c11` (parts 1–3):** Row-swap symmetry, `MvPolynomial` monomial independence, and concrete `CoordH` `tensorSpace = symSpace ⊔ detLine` splitting with exact `μ`-weights `{0, d_i, 2 d_i}`, cyclic generation by right translates, and zero `detLine` component (`D06`).
-- **`c12` (full):** Lemma 6.1 Hodge `(0,0)` conjugation + `ℚ`-descent (`D07`), stabilizer normality, Theorem 6.2 Lie-ideal rigidity on `K × (Fin r → sl2 K)` (`D03`), non-scalar `GL₂` commutator, and `ModularGroupH K d` normal-subgroup rigidity.
-- **`c13` (parts 1–3):** Dedekind independence, CM Hodge-cocharacter torus rank `= 1 + L` (`D10`), involution eigenprojectors, `0 ≤ 3 + 4 cos θ + cos (2θ)`, and `3-4-1` endpoint nonvanishing `L₁ 1 ≠ 0` (`D02`).
-- **`c14` (part 1):** `GroupFiberProduct` subgroup rigidity (`G = T ×_Q H`).
-- **`c15` (parts 1–4):** Boundary torus weight parity, boundary weight induction (`D09`), Leray `2^q` injectivity, finite-dimensional `IsCompl K (leftOrthogonal B K)`, and Leray `2^q` `DirectSum.IsInternal` (`D07`).
-- **`c16` (parts 1–6):** Concrete inhabited witnesses for `ModularGroupH`, `SL2Prod`, `DWeight`, `piPowRegion`, `GroupFiberProduct`, and the `r = 0` instance of `AdjointSeparationDataP2`.
+This is the volume description used in §1. The equivalence with the
+Kontsevich–Zagier integral definition and the equivalence of rational and
+real algebraic coefficient descriptions are external. The notation k(S)
+below means the field generated over k by S. For a k-algebra this is its
+fraction field inside ℂ.
 
-### Remaining Uninstantiated Geometric, Analytic, & Cited-Source Interfaces
-The scoped deductions in `c03(1)`, `c04(4)`, `c05(4)`, `c06(4)`, `c07(2)`, `c08(5)`, `c09(7)`, `c10(2–3)`, `c11(4)`, `c13(4)`, `c14(2)`, `c15(5)`, and `c16(7)` are proved **under the stated abstract/geometric interfaces** (`PeriodEnv`, `ModularPeterWeylDataP2`, `OrbitDescentDataP2`, `AdjointSeparationDataP2`, `TowerNewformSupplyP2`, `ModularNormalizationData`, `RealCoeffPeterssonData`, `ModularGPCData`, `RamanujanDeltaDataP2`, and the explicit generator/dimension hypotheses in `c13`–`c15`). Specifically:
-- `ModularPeterWeylDataP2` retains generic evaluation injectivity, internal Peter–Weyl direct-sum decomposition on `CoordH`, `weight_lower_bound`, and `polyCost_volume_bound` as explicit inputs (eliminating all 8 occurrence, polynomial-inclusion, and cost-attainment assumptions).
-- `OrbitDescentDataP2` replaces raw `frac_descent` / `regular_descent` with existential geometrically integral (`orbit_frac_lift`) and faithfully flat (`orbit_reg_lift`) lift interfaces (note: as abstract existentials over arbitrary `L` / `S`, these remain uninstantiated geometric inputs; connecting them to the actual joint algebraic group orbit and `[OAI-M, Thm. 7.3]` is not constructed in Lean).
-- `AdjointSeparationDataP2` retains `orbit_trdeg_ge` (a paper deduction using `[OAI-M, Thm. 7.3]` for the fixed-auxiliary-field orbit lower bound, not `[OAI-M, Thm. 7.3]` itself), while deriving `sl2Factor i ≤ LieIdeal.map πH π₀.ker` from the concrete Lie-embedding data via `D03`.
-- `RamanujanDeltaDataP2` ties `norm.Lval m` directly to Mathlib's `ModularForm.L deltaWeightPos CuspForm.discriminant (m : ℂ)` (discharging `Lval_ne_zero` via `D01`) while retaining the parity normalizations (`L1_rel`, `L2_rel`), `ModularGPCData`, and Rogers's `[Rog13, §§3–4]` non-critical effectiveness (`m ≥ 12`) as explicit inputs.
-- Actual motivic/cohomological realizations of smooth quasi-projective suspensions, semialgebraic resolution/triangulation (`[BB03]`, `[VS15]`), Deligne–Scholl Kuga–Sato motives (`[Sch90]`, `[Del68]`, `[Del71b]`, `[Del74]`), Serre's local algebraicity (`[Ser68]`), Steinberg/newform tower construction (`[Ros24]`, `[BH06]`), and Petersson/`Sym²`/Rankin–Selberg/Damerell critical-value identities (`[Shi76]`, `[Hab83]`, `[LZ19]`, `[Che22]`, `[Ber08]`) are NOT instantiated inside Lean.
-- Concrete non-vacuity in `c16` constructs witnesses for the algebraic/region/Lie objects (including `r = 0` `AdjointSeparationDataP2`), not for the full period/motivic bundles.
+## 1. Three intersections
+
+`three_tier_classification` covers the finite-family part of Theorem 1.1 and
+Theorem 4.3, including r = 0. Write t = 2πi, A for all the matrix entries,
+K = k(t,A), R = k[t,t⁻¹,A], and P for the volume set. Assume P is a k-algebra
+containing A. The proof derives t ∈ P from the explicit volumes of 1 and π.
+The other inputs are the following forms of the arguments in §§3–4.
+
+- `RationalLift` gives each element of k(P) a lift preserving its polynomial
+  relations in both directions over K, in an extension that remains a domain
+  after tensoring with an algebraic closure of K. The proof uses
+  `relAlgClosed_of_tensor_algClosure_isDomain` to descend an algebraic lift to
+  a scalar and transfers its linear equation back. This gives k(P) ∩ Kᵃˡᵍ = K.
+- `RegularLift` lifts each element z of P to a faithfully flat R-algebra
+  preserving equations a = bz over R. Once z is in K, write z as a quotient
+  in R and contract the principal ideal generated by the denominator using
+  Mathlib’s faithfully flat ideal descent. Clearing powers of t now gives
+  P[t⁻¹] ∩ Kᵃˡᵍ = R.
+- For every z in R fitting dimension m, assume an evaluated coefficient
+  expansion and a `Window` as described below. Taking the least weight in
+  each component forces its Tate exponent to be nonnegative. The resulting
+  polynomial expression proves P ∩ Kᵃˡᵍ = k[t,A].
+
+The lifts include the passage to the indicated base field and ring. Neither
+the geometric lifts nor the extension to infinite families is a target here.
+
+## 2. Powers of π
+
+`pi_nonperiods_and_dimensions` treats Corollary 4.4. Here every element of k
+must be algebraic over ℚ. Assume the two lifts for k(π) and k[π,π⁻¹], and
+the weight representation for each finite Laurent sum in π with nonzero
+k-coefficients fitting dimension m. The singleton sums exclude π⁻ⁿ from P
+for n ≥ 1 and give the lower bound n + 1 for πⁿ when n ≥ 0.
+
+For v ≥ 2 and v not dividing the integer u, every solution of zᵛ = πᵘ
+is algebraic over k(π). If z belonged to k(P), descent would put it in k(π).
+The proof uses transcendence of π over k and the multiplicity at zero in a
+polynomial quotient to exclude this, in particular for √π. **Only the further
+exclusion of 1/(1+π) from P[π⁻¹] takes the additional algebra hypothesis on P.**
+It uses denominator clearing, flat descent and a Laurent polynomial obstruction.
+
+The upper bound uses no lift or weight assumption. The proof of `pi_upper`
+uses the compact region of height ∏ 4/(1+xᵢ²) over the unit n-cube. It clears
+positive denominators to prove rational semialgebraicity and uses the library’s
+product integral for volume πⁿ. The empty product gives the unit interval.
+
+## 3. Exact Wan dimension
+
+`exact_wan_degree` treats the coefficient formula and the entry case of
+Theorem 1.2 and Theorem 4.3. It takes a nonzero sum of nonzero components
+labelled (b,a). Each component lies in the k-span of products of tᵇ with
+powers of rank-one linear forms on the blocks. No general existence or
+uniqueness of Peter–Weyl expansions is asserted here.
+
+- The lower input requires a `Window` for every such expansion fitting
+  dimension m. An operator is annihilated by a product of shifts with
+  integer roots in [0,m). An equivariant subquotient has eigenvectors of
+  weights b + ∑ cᵢdᵢ for 0 ≤ cᵢ ≤ aᵢ. The proof transports the annihilator
+  and tests both extreme weights. Constructing that representation from
+  cohomology and right translations is the external step of Lemma 4.1.
+- `Cost` uses the least increasing multiplicative k-linear filtration in
+  which 1 costs zero, t costs one and a block entry costs dᵢ. The upper input
+  is the realization of every cost-n value in dimension at most n + 1
+  (Lemma 4.2). The proof constructs a cost bound by induction through the
+  coefficient spans, products and sums.
+
+It follows that the value is effective exactly when all b ≥ 0. In that case
+the maximum of b + ∑ aᵢdᵢ is the least cost and one more is the least volume
+dimension. A singleton expansion gives dimension dᵢ + 1 for each nonzero entry.
+
+## 4. Numerical modular period field
+
+`modular_period_field` treats the numerical field calculation of Theorem 5.4.
+There are r representative blocks with determinant t raised to dᵢ. The full
+matrix is given up to two invertible changes of basis over k by the Tate
+block and m occurrences of the representatives, each represented at least once.
+The proof inverts the changes of basis and recovers equality of the two fields.
+
+The supplied complex Lie subalgebra projects onto each trace-zero factor,
+and no pair lies in the graph of a Lie isomorphism. The library’s
+Ribet–Goursat argument gives the full product. For each nonzero Tate value s
+the orbit must contain a tuple with determinants s raised to dᵢ. It must be
+stable under left multiplication by 1 + X for componentwise square-zero X
+in the Lie algebra. The proof factors determinant-one matrices into four
+simultaneous elementary shears. This reaches any prescribed tuple of the
+same determinants.
+
+Assume that polynomial relations over k among t and entries 00, 01, 10
+of each block propagate to this orbit. The proof fills these coordinates
+with arbitrary nonzero k-values, solves for entry 11, and applies Mathlib’s
+`MvPolynomial.funext_set`. This proves algebraic independence. The determinant
+bound then gives transcendence degree 1 + 3r for both fields.
+
+The paper uses Theorem 7.3 of OpenAI’s *Monodromy and algebraic relations among
+periods* for propagation. Its applicability, the twist comparisons, the
+identification of the actual connected monodromy group, the projection and
+separation conditions, and the geometric orbit action are external. No
+Mumford–Tate equality is claimed here.
+
+## Checking the proofs
+
+[Build instructions](README.md) cover the library, the solution and
+`PrintAxioms.lean`. The sixteen companion statements under
+`NonPeriods/Paper/Statements.lean` use their own interfaces. Only the four
+targets above are compared. The challenge has four deliberate placeholders.
+The proofs use only `propext`, `Classical.choice` and `Quot.sound` as axioms.
+
+`lake comparator` checks the statements and proofs against its allowed axioms.
+The paranoid mode also runs leanchecker-paranoid, lean4lean, NanoDa, con-leche
+and con-ron. To run standalone NanoDa 0.4.32 separately, add an
+`external_kernels` object mapping `nanoda` to a one-element array containing
+the absolute path to its executable in a copy of `comparator.json`. Use
+`lake comparator --config` with that file. The two NanoDa runs use versions
+of the same checker. The optional `bash scripts/kernel_replay.sh` examines the
+supporting NonPeriods library separately.
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0. See [LICENSE](../LICENSE).

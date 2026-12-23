@@ -1,27 +1,30 @@
 # Non-periods
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1.09` (December 15, 2026) — 35 pages, standalone manuscript with Lean 4 formalization.  
-**Zenodo Preprint (All versions):** [https://doi.org/10.5281/zenodo.25161265](https://doi.org/10.5281/zenodo.25161265) (`v1.04` deposit: [https://doi.org/10.5281/zenodo.25161266](https://doi.org/10.5281/zenodo.25161266))  
-**Hexagon Preprint:** [https://hexagonmath.org/2612.01765](https://hexagonmath.org/2612.01765) (`hexagon:2612.01765`)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v3` (2026-12-23)  
+**Permanent record:** https://mathpreprints.org/WVEHI.TEPVH  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25581026  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25161265  
+**Hexagon Math:** https://hexagonmath.org/2612.01765
 
-## Overview
+## Abstract
 
-This repository contains the manuscript *Non-periods* (`Non_periods_v1.09.pdf` and standalone LaTeX source `Non_periods_v1.09.tex`; prior `v1.04` preserved at tag `v1.04`) together with its Apache-2.0 Lean 4 (`v4.35.0`) formalization. Revision `v1.09` adds a contemporaneous-literature note (Page 5, Footnote 2) and bibliography entries `[Sta26]` and `[ZY26]` with no changes to any theorem, proof, or Lean 4 file.
+We prove 1/π is not a Kontsevich–Zagier period (P not a field) and π^(u/v) ∉ Frac(P) (u/v ∈ Q \ Z), including √π = Γ(1/2). Via orbit descent, 2-adic Hodge–Tate positivity, and Čech–de Rham realization, we classify fractional, extended, and effective periods algebraic over the field generated over Q̄ by 2πi and period matrices of twist-inequivalent non-CM normalized cuspidal newforms (weight ≥ 2), with exact Wan degrees: deg_Wan(π^n) = n + 1 (n ≥ 0, Wan's Problem 1), L(Δ, m) ∈ P ⇔ m ≥ 11 (m ≥ 1), non-effectiveness of non-CM nonzero raw critical L-values (1 ≤ j ≤ κ - 2, κ ≥ 3) and real-coefficient Petersson norms. We prove full Mumford–Tate and numerical Grothendieck Period Conjectures for weight ≥ 2 newforms and full-level ≥ 3 Scholl Kuga–Sato varieties—alongside trdeg_Q̄ Q̄(π, L(Δ, 1), L(Δ, 2), η_Δ^+) = 4, independence across twist-inequivalent real-coefficient non-CM forms (Petersson, nonzero one-per-form critical Sym^2, and disjoint-pair Rankin–Selberg L-values), infinite transcendence growth, and non-CM weight ≥ 3 separation from abelian varieties and Baker logs.
 
-### Main Results
+## Contents
 
-- **Kontsevich–Zagier effective periods and roots of π:** $1/\pi \notin \mathcal{P}$ (so the effective period ring $\mathcal{P}$ is not a field), and $\pi^{u/v} \notin \operatorname{Frac}(\mathcal{P})$ for every non-integer rational $u/v \in \mathbb{Q} \setminus \mathbb{Z}$, including $\sqrt{\pi} = \Gamma(1/2)$.
-- **Exact three-tier period classification & Wan volume degrees:** Exact classification of fractional, extended, and effective periods algebraic over the field generated over $\overline{\mathbb{Q}}$ by $2\pi i$ and period matrices of twist-inequivalent non-CM normalized cuspidal newforms of weight $\ge 2$, and exact Wan semialgebraic volume degrees $\deg_{\mathrm{Wan}}$—proving $\deg_{\mathrm{Wan}}(\pi^n) = n + 1$ for all $n \ge 0$ (Wan's Problem 1), $L(\Delta, m) \in \mathcal{P} \iff m \ge 11$ ($m \ge 1$) with $\deg_{\mathrm{Wan}}(L(\Delta, 11)) = 12$, and non-effectiveness of nonzero non-CM raw critical $L$-values ($1 \le j \le \kappa - 2$, $\kappa \ge 3$) and real-coefficient non-CM Petersson norms.
-- **Full Mumford–Tate and numerical Grothendieck Period Conjectures:** Full Mumford–Tate Conjecture at every prime $\ell$ and Mumford–Tate numerical Grothendieck Period Conjecture for weight $\ge 2$ classical cuspidal newforms (CM and non-CM) and finite products of Scholl's canonical Kuga–Sato varieties at full levels $N \ge 3$, alongside $\operatorname{trdeg}_{\overline{\mathbb{Q}}}\overline{\mathbb{Q}}(\pi, L(\Delta, 1), L(\Delta, 2), \eta_\Delta^+) = 4$, algebraic independence over $\overline{\mathbb{Q}}(\pi)$ across twist-inequivalent real-coefficient non-CM forms within Petersson, nonzero one-per-form critical $\operatorname{Sym}^2$, and disjoint-pair Rankin–Selberg families, infinite transcendence growth $\operatorname{trdeg}(\mathcal{F}_m / \mathcal{F}_{m-1}) = \infty$ ($m \ge 2$), and uniform separation of non-CM weight $\ge 3$ periods from all abelian varieties, Baker logarithms, and lower-dimensional varieties.
+- `paper/Non_periods_v3.pdf`: the paper (v3, 35 pages).
+- `paper/Non_periods_v3.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-## Lean 4 Formalization (`lean/` and `lean_tauceti/`)
+Earlier versions remain available at their tags.
 
-Our proof is formalized in Lean 4 (`v4.35.0`) using Mathlib and TauCeti, leaving unformalized (a) cited theorems from external papers and (b) geometric and realization parts of our own proof where supporting libraries are not yet built in Mathlib or TauCeti.
+## Lean 4 Verification
 
-- **`lean/` (Pure Mathlib `v4.35.0`):** Self-contained Apache-2.0 package verifying sixteen locked declarations (zero `sorry`s in solution modules, zero custom axioms), independently checked with `lake comparator` (standard, `--paranoid`, and `nanoda 0.4.32`). See `lean/README.md` and `lean/WHAT_TO_READ.md` for full reproduction commands and explicit hypothesis interfaces.
-- **`lean_tauceti/` (Portable `TauCeti v4.35.0+patch1` Companion):** Sibling Apache-2.0 package adding eight verified TauCeti modules (semialgebraic periods, mixed Hodge and polarization splitting, Tannakian Mumford–Tate, Hodge cocharacter, global class field theory, group schemes, Betti orbit, and modular curves). See `lean_tauceti/README.md` for build and verification instructions.
+Lean 4 source: https://github.com/david44hello/paper_non-periods/tree/v2.02/lean (checked with lake comparator using nanoda 0.4.32; registered on Palomar as PALOMAR-2026-12-16-000059 v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000059&version=1 ). All 4 compared statements in RegistryChallenge.lean are proved conditionally from explicit algebraic, descent, and weight-window hypotheses passed as theorem inputs (not formalized in Lean, and not custom Lean axioms): three_tier_classification (finite-family part of Theorems 1.1 and 4.3, assuming k-algebra membership, rational and regular lifts, coefficient expansion, and the weight window), pi_nonperiods_and_dimensions (Corollary 4.4, assuming the two lifts and Laurent-sum weight representation; only the upper volume bound deg_Wan(π^n) ≤ n + 1 is proved unconditionally), exact_wan_degree (coefficient and entry Wan-degree formula of Theorems 1.2 and 4.3, assuming the weight-window and polynomial-realization bounds of Lemmas 4.1 and 4.2), and modular_period_field (numerical transcendence degree 1 + 3r and chart independence in Theorem 5.4, assuming determinant and basis equations, separated Lie projections, orbit data, and relation propagation, without claiming Mumford–Tate equality). Sixteen uncompared companion statements appear in lean/NonPeriods/Paper/Statements.lean; the geometric constructions, descent lifts, motive instantiations, infinite-family extensions, and therefore Theorems 1.1–1.5 and Theorem 7.1 as stated for actual varieties, motives, and modular forms, are not formalized in Lean.
 
-## Acknowledgments
+## License
 
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
